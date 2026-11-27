@@ -1,43 +1,25 @@
+"""Deterministic trip-cost arithmetic. The LLM never does sums itself."""
+
+from collections.abc import Iterable
+
+
 class Calculator:
     @staticmethod
-    def multiply(a: int, b: int) -> int:
-        """
-        Multiply two integers.
+    def hotel_cost(price_per_night: float, nights: int, rooms: int = 1) -> float:
+        if price_per_night < 0 or nights < 0 or rooms < 1:
+            raise ValueError("price and nights must be >= 0 and rooms >= 1")
+        return round(price_per_night * nights * rooms, 2)
 
-        Args:
-            a (int): The first integer.
-            b (int): The second integer.
-
-        Returns:
-            int: The product of a and b.
-        """
-        return a * b
-    
     @staticmethod
-    def calculate_total(*x: float) -> float:
-        """
-        Calculate sum of the given list of numbers
+    def group_cost(cost_per_person: float, num_travellers: int) -> float:
+        if cost_per_person < 0 or num_travellers < 1:
+            raise ValueError("cost must be >= 0 and travellers >= 1")
+        return round(cost_per_person * num_travellers, 2)
 
-        Args:
-            x (list): List of floating numbers
-
-        Returns:
-            float: The sum of numbers in the list x
-        """
-        return sum(x)
-    
     @staticmethod
-    def calculate_daily_budget(total: float, days: int) -> float:
-        """
-        Calculate daily budget
+    def total(costs: Iterable[float]) -> float:
+        return round(sum(float(c) for c in costs), 2)
 
-        Args:
-            total (float): Total cost.
-            days (int): Total number of days
-
-        Returns:
-            float: Expense for a single day
-        """
-        return total / days if days > 0 else 0
-    
-    
+    @staticmethod
+    def daily_budget(total: float, days: int) -> float:
+        return round(total / days, 2) if days > 0 else 0.0
