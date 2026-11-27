@@ -1,0 +1,69 @@
+{
+  "single_turn": [
+    {"id": "goa-family",       "destination": "Goa",         "days": 5, "travellers": 4, "budget": 80000,  "currency": "INR", "start_in_days": 30},
+    {"id": "goa-tight",        "destination": "Goa",         "days": 4, "travellers": 2, "budget": 18000,  "currency": "INR", "start_in_days": 45, "tight": true},
+    {"id": "manali-friends",   "destination": "Manali",      "days": 5, "travellers": 4, "budget": 60000,  "currency": "INR", "start_in_days": 60},
+    {"id": "jaipur-couple",    "destination": "Jaipur",      "days": 3, "travellers": 2, "budget": 30000,  "currency": "INR", "start_in_days": 20},
+    {"id": "jaipur-tight",     "destination": "Jaipur",      "days": 4, "travellers": 3, "budget": 20000,  "currency": "INR", "start_in_days": 25, "tight": true},
+    {"id": "kerala-family",    "destination": "Munnar",      "days": 4, "travellers": 4, "budget": 70000,  "currency": "INR", "start_in_days": 40},
+    {"id": "rishikesh-solo",   "destination": "Rishikesh",   "days": 3, "travellers": 1, "budget": 12000,  "currency": "INR", "start_in_days": 10},
+    {"id": "udaipur-couple",   "destination": "Udaipur",     "days": 3, "travellers": 2, "budget": 35000,  "currency": "INR", "start_in_days": 50},
+    {"id": "darjeeling-group", "destination": "Darjeeling",  "days": 4, "travellers": 5, "budget": 65000,  "currency": "INR", "start_in_days": 70},
+    {"id": "pondicherry",      "destination": "Pondicherry", "days": 3, "travellers": 2, "budget": 22000,  "currency": "INR", "start_in_days": 15},
+    {"id": "coorg-tight",      "destination": "Coorg",       "days": 3, "travellers": 4, "budget": 20000,  "currency": "INR", "start_in_days": 35, "tight": true},
+    {"id": "varanasi",         "destination": "Varanasi",    "days": 3, "travellers": 2, "budget": 20000,  "currency": "INR", "start_in_days": 28},
+    {"id": "hampi",            "destination": "Hampi",       "days": 2, "travellers": 2, "budget": 10000,  "currency": "INR", "start_in_days": 33},
+    {"id": "leh-adventure",    "destination": "Leh",         "days": 6, "travellers": 3, "budget": 90000,  "currency": "INR", "start_in_days": 150},
+    {"id": "andaman",          "destination": "Port Blair",  "days": 5, "travellers": 2, "budget": 60000,  "currency": "INR", "start_in_days": 80},
+    {"id": "mumbai-weekend",   "destination": "Mumbai",      "days": 2, "travellers": 2, "budget": 15000,  "currency": "INR", "start_in_days": 12},
+    {"id": "shimla-tight",     "destination": "Shimla",      "days": 4, "travellers": 2, "budget": 12000,  "currency": "INR", "start_in_days": 55, "tight": true},
+    {"id": "bangkok",          "destination": "Bangkok",     "days": 4, "travellers": 2, "budget": 900,    "currency": "USD", "start_in_days": 40},
+    {"id": "bali",             "destination": "Bali",        "days": 6, "travellers": 2, "budget": 1500,   "currency": "USD", "start_in_days": 90},
+    {"id": "dubai-tight",      "destination": "Dubai",       "days": 3, "travellers": 2, "budget": 700,    "currency": "USD", "start_in_days": 60, "tight": true},
+    {"id": "singapore",        "destination": "Singapore",   "days": 4, "travellers": 3, "budget": 2500,   "currency": "USD", "start_in_days": 75},
+    {"id": "paris",            "destination": "Paris",       "days": 4, "travellers": 2, "budget": 2200,   "currency": "EUR", "start_in_days": 120},
+    {"id": "rome-tight",       "destination": "Rome",        "days": 3, "travellers": 2, "budget": 800,    "currency": "EUR", "start_in_days": 100, "tight": true},
+    {"id": "tokyo",            "destination": "Tokyo",       "days": 5, "travellers": 2, "budget": 3000,   "currency": "USD", "start_in_days": 130},
+    {"id": "kathmandu",        "destination": "Kathmandu",   "days": 4, "travellers": 2, "budget": 600,    "currency": "USD", "start_in_days": 65},
+    {"id": "colombo",          "destination": "Colombo",     "days": 3, "travellers": 2, "budget": 500,    "currency": "USD", "start_in_days": 45},
+    {"id": "london-tight",     "destination": "London",      "days": 3, "travellers": 1, "budget": 450,    "currency": "GBP", "start_in_days": 110, "tight": true},
+    {"id": "istanbul",         "destination": "Istanbul",    "days": 4, "travellers": 2, "budget": 1400,   "currency": "USD", "start_in_days": 95},
+    {"id": "hanoi",            "destination": "Hanoi",       "days": 4, "travellers": 2, "budget": 800,    "currency": "USD", "start_in_days": 85},
+    {"id": "maldives-tight",   "destination": "Maldives",    "days": 4, "travellers": 2, "budget": 1200,   "currency": "USD", "start_in_days": 140, "tight": true}
+  ],
+  "phrasings": [
+    "Plan a {days}-day trip to {destination} for {travellers} people starting {date}. Our total budget is {budget_text}.",
+    "{travellers} of us want to visit {destination} from {date} for {days} days, budget {budget_text} all-in.",
+    "I need an itinerary for {destination}: {days} days, {travellers} travellers, leaving on {date}, max {budget_text} total."
+  ],
+  "conversations": [
+    {
+      "id": "slot-filling",
+      "turns": ["Plan a trip to Goa", "We're 4 people, going for 5 days", "Starting {date+30}, budget ₹80,000 total"],
+      "expect": ["question", "question", "plan"],
+      "checks": {"after_turn_2_known": ["destination", "num_travellers", "num_days"]}
+    },
+    {
+      "id": "change-after-plan",
+      "turns": ["Plan a 3-day trip to Jaipur for 2 people starting {date+20} with a budget of ₹30,000", "Actually make it 4 people"],
+      "expect": ["plan", "plan"],
+      "checks": {"final": {"num_travellers": 4}}
+    },
+    {
+      "id": "question-after-plan",
+      "turns": ["Plan a 3-day trip to Udaipur for 2 people from {date+25}, total budget ₹35,000", "Will it be cold in the evenings?"],
+      "expect": ["plan", "answer"]
+    },
+    {
+      "id": "defaults-after-vague-answers",
+      "turns": ["I want to go to Manali", "not sure", "no idea, you decide"],
+      "expect": ["question", "question", "plan"]
+    },
+    {
+      "id": "per-person-budget",
+      "turns": ["Plan a 4 day trip to Bangkok for 3 people from {date+40}, around $500 per person"],
+      "expect": ["plan"],
+      "checks": {"final": {"budget": 1500, "currency": "USD"}}
+    }
+  ]
+}
