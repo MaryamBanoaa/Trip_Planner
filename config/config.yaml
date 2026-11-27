@@ -1,7 +1,42 @@
+# Models by role. The planner needs a strong tool-calling model. Extraction,
+# follow-up questions and cost extraction are simple, so they use a small, fast model
+# (which also uses much less of the Groq free-tier rate limit).
+# A fallback is used only if its API key is set. Check the model names against
+# https://console.groq.com/docs/models, because providers retire models over time.
 llm:
-  openai:
-    provider: "openai"
-    model_name: "o4-mini"
-  groq:
-    provider: "groq"
-    model_name: "deepseek-r1-distill-llama-70b"
+  planner:
+    primary:  {provider: groq,   model: llama-3.3-70b-versatile, temperature: 0.4}
+    fallback: {provider: openai, model: gpt-4.1-mini,            temperature: 0.4}
+  fast:
+    primary:  {provider: groq,   model: llama-3.1-8b-instant,    temperature: 0}
+    fallback: {provider: openai, model: gpt-4.1-mini,            temperature: 0}
+
+planner:
+  recursion_limit: 50        # hard cap on graph steps per run (see README for the maths)
+  max_tool_rounds: 4         # tool-calling rounds per planning attempt before forcing an answer
+  max_budget_revisions: 3    # how many times the budget check can send the plan back
+  budget_tolerance: 0.0      # 0.05 would allow 5% over budget
+  max_followups: 2           # follow-up questions before falling back to sensible defaults
+  history_window: 8          # recent messages the extractor reads
+  defaults:
+    num_travellers: 2
+    num_days: 3
+    start_in_days: 14
+    currency: INR
+
+tools:
+  max_result_chars: 1500     # tool output is trimmed to this before it goes to the LLM
+  http_timeout_seconds: 10
+  http_retries: 3
+
+cache:
+  ttl_seconds:
+    places: 86400            # 24h
+    hotels: 21600            # 6h, prices move faster
+    weather_forecast: 10800  # 3h
+    weather_typical: 2592000 # 30d, last year's weather doesn't change
+    geocode: 2592000
+    fx_rates: 21600
+
+api:
+  rate_limit: "20/minute"    # per client IP
