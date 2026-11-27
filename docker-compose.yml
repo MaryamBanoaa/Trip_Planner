@@ -1,0 +1,16 @@
+# Local Postgres (conversation memory) and Redis (API cache).
+# docker compose up -d, then set DATABASE_URL and REDIS_URL in .env as shown in .env.example.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: trips
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+volumes:
+  pgdata:
